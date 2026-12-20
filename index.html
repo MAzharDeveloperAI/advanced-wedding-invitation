@@ -13,14 +13,14 @@ body.ivory{--bg:#f7ead9;--deep:#e8cfae;--gold:#b9822e;--gold2:#d9a441;--cream:#4
 .pillbtn{background:#0006;color:#fff;border:1px solid var(--gold);border-radius:99px;padding:8px 14px;cursor:pointer;backdrop-filter:blur(8px)}
 .themes{display:flex;gap:6px}.dot{width:26px;height:26px;border-radius:50%;border:2px solid #fff;cursor:pointer}.dot.e{background:linear-gradient(135deg,#0b2a1c,#d4af37)}.dot.m{background:linear-gradient(135deg,#3d0a14,#d9a441)}.dot.i{background:linear-gradient(135deg,#fff3df,#c47b58)}
 /* OPENING 3D DOORS */
-#opener{position:fixed;inset:0;z-index:100;perspective:1400px;background:radial-gradient(circle at 50% 35%,#2a5c40,#07130e 70%);display:flex;align-items:center;justify-content:center;transition:opacity .8s}
-body.maroon #opener{background:radial-gradient(circle at 50% 35%,#6d1428,#1c0509 70%)}body.ivory #opener{background:radial-gradient(circle at 50% 35%,#fff3df,#d9b98c 75%)}
+#doorScreen{position:fixed;inset:0;z-index:100;perspective:1400px;background:radial-gradient(circle at 50% 35%,#2a5c40,#07130e 70%);display:flex;align-items:center;justify-content:center;transition:opacity .8s}
+body.maroon #doorScreen{background:radial-gradient(circle at 50% 35%,#6d1428,#1c0509 70%)}body.ivory #doorScreen{background:radial-gradient(circle at 50% 35%,#fff3df,#d9b98c 75%)}
 .door{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,#0006,transparent 30%,#ffffff14 50%,transparent),repeating-linear-gradient(0deg,transparent 0 74px,#d4af3733 74px 76px),linear-gradient(160deg,var(--deep),var(--bg));border:1px solid #d4af3766;transition:transform 1.6s cubic-bezier(.7,0,.2,1);transform-style:preserve-3d}
 .door:before{content:"";position:absolute;inset:22px;border:2px solid #d4af3788;border-radius:180px 180px 12px 12px;box-shadow:inset 0 0 0 8px #0003,inset 0 0 60px #d4af3733}
 .door.left{left:0;transform-origin:left}.door.right{right:0;transform-origin:right}
-#opener.open .door.left{transform:rotateY(-108deg)}#opener.open .door.right{transform:rotateY(108deg)}
-#opener.gone{opacity:0;pointer-events:none}
-.open-card{position:relative;z-index:2;text-align:center;padding:28px;max-width:520px;transition:.6s}#opener.open .open-card{opacity:0;transform:scale(.85) translateY(30px)}
+#doorScreen.open .door.left{transform:rotateY(-108deg)}#doorScreen.open .door.right{transform:rotateY(108deg)}
+#doorScreen.gone{opacity:0;pointer-events:none}
+.open-card{position:relative;z-index:2;text-align:center;padding:28px;max-width:520px;transition:.6s}#doorScreen.open .open-card{opacity:0;transform:scale(.85) translateY(30px)}
 .bismillah{font-family:Amiri,serif;font-size:clamp(24px,6vw,38px);color:var(--gold2)}
 .open-names{font-family:'Great Vibes',cursive;font-size:clamp(52px,13vw,92px);line-height:1.05;text-shadow:0 8px 30px #000}
 .seal{width:118px;height:118px;margin:22px auto;border-radius:50%;border:3px solid var(--gold2);background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--gold) 45%,#8a6414);color:#3a2703;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:30px;cursor:pointer;box-shadow:0 18px 45px #000a,inset 0 0 0 8px #fff3;animation:pulse 1.8s infinite}
@@ -63,7 +63,7 @@ footer{text-align:center;padding:36px;font-family:'Cormorant Garamond',serif;fon
 <canvas id="petals"></canvas>
 <div class="topbar"><div class="logo">A &amp; M</div><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div><button class="pillbtn" id="musicBtn" onclick="toggleMusic()">♪ Music</button></div></div>
 
-<div id="opener"><div class="door left"></div><div class="door right"></div>
+<div id="doorScreen" onclick="openInvitation()"><div class="door left"></div><div class="door right"></div>
 <div class="open-card"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <p class="guestline" id="openGuest">You are warmly invited</p>
 <div class="open-names"><span data-groom>Ahmad</span><br><span class="amp">&amp;</span> <span data-bride>Mahnoor</span></div>
@@ -121,7 +121,7 @@ footer{text-align:center;padding:36px;font-family:'Cormorant Garamond',serif;fon
 <hr><h3>Change Password</h3><label>New password (min 8, letter + number)</label><input id="newPass" type="password"><button class="smallbtn" onclick="changePass()">Change Password</button>
 </div></section>
 
-<footer>Made with love ♥ by <b>Mirza Muhammad Azhar</b></footer><div class="toast" id="toast"></div>
+<footer>Made with love ♥ by <b>Mirza Muhammad Azhar</b></footer><div class="toast" id="toastEl"></div>
 <script>
 const DEFAULT={groom:"Ahmad Raza",bride:"Mahnoor Fatima",inviter:"Muhammad Raza & Family",events:[
 {id:"mehndi",name:"Rasm-e-Mehndi",icon:"🌼",date:"2027-02-12",time:"19:00",venue:"Raza House, Model Town, Lahore"},
@@ -156,7 +156,7 @@ function maps(v){open("https://www.google.com/maps/search/?api=1&query="+encodeU
 function calendar(id){const e=cfg.events.find(x=>x.id===id),d=e.date.replaceAll("-",""),t=e.time.replace(":","")+"00";
  const ics=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART:"+d+"T"+t,"SUMMARY:"+e.name+" — "+cfg.groom+" & "+cfg.bride,"LOCATION:"+e.venue,"END:VEVENT","END:VCALENDAR"].join("\r\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download=e.id+".ics";a.click()}
-function openInvitation(){opener.classList.add("open");burst();startMusic();setTimeout(()=>opener.classList.add("gone"),1700)}
+function openInvitation(){document.getElementById("doorScreen").classList.add("open");burst();startMusic();setTimeout(()=>document.getElementById("doorScreen").classList.add("gone"),1700)}
 let lit=0;function light(el){if(el.classList.contains("lit"))return;el.classList.add("lit");if(++lit===3){secretDate.classList.add("show");burst()}}
 let duas=+localStorage.getItem("duas")||0;duaCount.textContent=duas?"("+duas+")":"";
 function sendDua(){duas++;localStorage.setItem("duas",duas);duaCount.textContent="("+duas+")";burst();toast("JazakAllah! Your dua was sent 🤲")}
@@ -173,11 +173,11 @@ tiltCard.addEventListener("mouseleave",()=>tiltCard.style.transform="");
 /* music: soft generated ambient */
 let audio,musicOn=false,musicTimer;
 function note(f,t){const o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+1.7)}
-function startMusic(){if(musicOn)return;audio=audio||new(window.AudioContext||window.webkitAudioContext)();musicOn=true;musicBtn.textContent="♪ Music On";const scale=[293.66,329.63,392,440,523.25,587.33];let i=0;const play=()=>{if(!musicOn)return;note(scale[i++%scale.length],audio.currentTime);note(146.83,audio.currentTime)};play();musicTimer=setInterval(play,1400)}
+function startMusic(){try{if(musicOn)return;audio=audio||new(window.AudioContext||window.webkitAudioContext)();musicOn=true;musicBtn.textContent="♪ Music On";const scale=[293.66,329.63,392,440,523.25,587.33];let i=0;const play=()=>{if(!musicOn)return;note(scale[i++%scale.length],audio.currentTime);note(146.83,audio.currentTime)};play();musicTimer=setInterval(play,1400)}catch(e){}}
 function toggleMusic(){if(musicOn){musicOn=false;clearInterval(musicTimer);musicBtn.textContent="♪ Music"}else startMusic()}
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.12});document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
-function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function toast(m){const t=document.getElementById("toastEl");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
 /* ADMIN AUTH */
 const DEFAULT_HASH="80a5b9d6f893cb40365d935d61ae35d4674b2f182bf7251244b627c4365eda31"; // sample: wedding2026
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
