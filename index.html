@@ -92,8 +92,30 @@ input,select,textarea{background:rgba(255,255,255,.92)}
 .stat{border-radius:22px;padding:22px;text-align:center}.stat b{font-size:40px;display:block;color:var(--gold2)}.stat span{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
 @media(max-width:760px){.admin-shell{grid-template-columns:1fr}.admin-side{position:static;display:block}.admin-side nav{display:grid;grid-template-columns:1fr 1fr}}
 h1,h2{text-shadow:0 10px 36px rgba(0,0,0,.45)}
+
+/* ===== ANIMATION ELEMENTS + NO OVERLAP ===== */
+.topbar{max-width:1120px;margin:0 auto}
+.hero{padding-top:150px}
+section{scroll-margin-top:104px;position:relative;z-index:1}
+#progressBar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--gold),#ffe9a8,var(--gold));z-index:120;box-shadow:0 0 18px #d4af37}
+.sparkle{position:fixed;pointer-events:none;z-index:55;color:#ffe9a8;animation:twinkle 2.6s ease-in-out infinite;text-shadow:0 0 14px gold}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
+h1{background:linear-gradient(100deg,#fff8e7 20%,#f3d27a 40%,#fff8e7 60%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+@keyframes shimmer{to{background-position:-220% 0}}
+.btn{position:relative;overflow:hidden;transition:.35s}.btn:hover{transform:translateY(-3px) scale(1.03)}.btn:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,#ffffff88,transparent);transform:skewX(-22deg);animation:shine 3.4s ease infinite}
+@keyframes shine{55%,100%{left:135%}}
+.event,.scene,.stat{transition:.45s cubic-bezier(.2,.8,.2,1)}.event:hover,.scene:hover,.stat:hover{transform:translateY(-10px) rotateX(4deg) scale(1.02);box-shadow:0 38px 80px rgba(0,0,0,.55),0 0 0 1px rgba(243,210,122,.65)}
+.event .icon{display:inline-block;animation:bob 2.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px) rotate(-5deg)}}
+h2{position:relative;display:inline-block}h2:after{content:"";position:absolute;left:50%;bottom:-8px;height:3px;width:0;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:translateX(-50%);transition:1s}.reveal.in h2:after{width:78%}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid rgba(243,210,122,.45);background:rgba(0,0,0,.28);backdrop-filter:blur(12px);padding:13px 0;font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:3px;color:var(--gold2);position:relative;z-index:1}
+.marquee span{display:inline-block;animation:scrollx 24s linear infinite}@keyframes scrollx{to{transform:translateX(-50%)}}
+.heartpop{position:fixed;pointer-events:none;z-index:130;font-size:22px;animation:heartup 1.15s ease-out forwards}
+@keyframes heartup{to{transform:translateY(-95px) scale(1.5) rotate(18deg);opacity:0}}
+.count div{animation:countfloat 3.2s ease-in-out infinite}.count div:nth-child(2){animation-delay:-.8s}.count div:nth-child(3){animation-delay:-1.6s}.count div:nth-child(4){animation-delay:-2.4s}
+@keyframes countfloat{50%{transform:translateY(-6px)}}
+.arch{animation:archglow 4.5s ease-in-out infinite}@keyframes archglow{50%{box-shadow:0 30px 90px rgba(212,175,55,.35),inset 0 0 0 10px rgba(0,0,0,.12)}}
 </style></head><body>
-<canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
+<div id="progressBar"></div><canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
 <div class="topbar"><div class="logo">A &amp; M</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div><button class="pillbtn" id="musicBtn" onclick="toggleMusic()">♪ Music</button></div></div>
 
 <div id="doorScreen" onclick="openInvitation()"><div class="door left"></div><div class="door right"></div>
@@ -111,7 +133,7 @@ h1,h2{text-shadow:0 10px 36px rgba(0,0,0,.45)}
 <div class="count"><div><b id="cd">0</b><span>Days</span></div><div><b id="ch">0</b><span>Hours</span></div><div><b id="cm">0</b><span>Minutes</span></div><div><b id="cs">0</b><span>Seconds</span></div></div>
 <a class="btn" href="#events">View Events</a><a class="btn ghost" href="#rsvp">RSVP</a>
 <p>Invited by <b data-inviter>Muhammad Raza &amp; Family</b></p>
-</div></header>
+</div></header><div class="marquee"><span>✦ AHMAD &nbsp;♥&nbsp; MAHNOOR ✦ MEHNDI ✦ BARAAT ✦ WALIMA ✦ 12–14 FEBRUARY 2027 ✦ AHMAD &nbsp;♥&nbsp; MAHNOOR ✦ MEHNDI ✦ BARAAT ✦ WALIMA ✦ 12–14 FEBRUARY 2027 ✦&nbsp;</span></div>
 
 <section class="reveal"><p class="eyebrow">A little magic</p><h2>Light the Lanterns</h2><p>Tap all three lanterns to reveal our date.</p>
 <div class="lanterns"><button class="lantern" onclick="light(this)">🏮</button><button class="lantern" onclick="light(this)">🏮</button><button class="lantern" onclick="light(this)">🏮</button></div>
@@ -248,5 +270,10 @@ function resetConfig(){localStorage.removeItem("weddingSampleCfg");cfg=structure
 
 function showTab(id,btn){document.querySelectorAll('.tabpage').forEach(p=>p.classList.remove('on'));document.getElementById('tab-'+id).classList.add('on');document.querySelectorAll('.tabbtn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');updateStats()}
 function updateStats(){const s=JSON.parse(localStorage.getItem('sentInvites')||'[]');const a=document.getElementById('statSent');if(a)a.textContent=s.length;const d=document.getElementById('statDays');if(d)d.textContent=document.getElementById('cd').textContent;const u=document.getElementById('statDuas');if(u)u.textContent=localStorage.getItem('duas')||0}
+
+/* sparkles, progress, heart clicks */
+for(let i=0;i<26;i++){const s=document.createElement('div');s.className='sparkle';s.textContent='✦';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.fontSize=(10+Math.random()*16)+'px';s.style.animationDelay=(-Math.random()*2.6)+'s';document.body.appendChild(s)}
+addEventListener('scroll',()=>{const p=scrollY/(document.body.scrollHeight-innerHeight);document.getElementById('progressBar').style.width=(p*100)+'%'},{passive:true});
+addEventListener('click',e=>{const hrt=document.createElement('div');hrt.className='heartpop';hrt.textContent='♥';hrt.style.left=e.clientX+'px';hrt.style.top=e.clientY+'px';hrt.style.color='#f3d27a';document.body.appendChild(hrt);setTimeout(()=>hrt.remove(),1200)});
 render();updateStats();
 </script></body></html>
