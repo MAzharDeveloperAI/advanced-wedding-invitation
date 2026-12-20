@@ -59,9 +59,42 @@ footer{text-align:center;padding:36px;font-family:'Cormorant Garamond',serif;fon
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:#111;color:#fff;padding:13px 20px;border-radius:99px;z-index:200;transition:.4s;box-shadow:0 16px 40px #0008}.toast.show{transform:translate(-50%,0)}
 .hidden{display:none!important}.dua{font-size:20px}
 @media(max-width:560px){.arch{padding-top:42px}.count div{min-width:62px}.lanterns{font-size:52px}}
+
+/* ===== GLASS ADVANCED UPGRADE ===== */
+body{background:linear-gradient(130deg,var(--bg),var(--deep),#000,var(--deep));background-size:300% 300%;animation:mesh 16s ease infinite}
+@keyframes mesh{50%{background-position:100% 50%}}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:0;animation:float 9s ease-in-out infinite}
+.orb.a{width:340px;height:340px;background:#d4af37;top:-90px;left:-70px}.orb.b{width:300px;height:300px;background:#1d9b6b;bottom:-80px;right:-60px;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(36px) scale(1.08)}}
+.topbar{top:12px;left:12px;right:12px;border-radius:99px;padding:10px 18px;background:rgba(10,20,15,.42);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(243,210,122,.45);box-shadow:0 18px 45px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.mainnav{display:flex;gap:4px}.mainnav a{color:#fff8e7;text-decoration:none;font-size:13px;font-weight:600;padding:8px 13px;border-radius:99px;transition:.3s}.mainnav a:hover{background:rgba(212,175,55,.28);color:#ffe9a8}
+@media(max-width:760px){.mainnav{display:none}}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.28);box-shadow:0 28px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.arch{background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.04));backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%)}
+.count div{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border-color:rgba(243,210,122,.6)}
+.event,form.rsvp,.panel{background:linear-gradient(150deg,rgba(18,38,28,.72),rgba(8,18,13,.62));backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(243,210,122,.5);color:#fff8e7;box-shadow:0 28px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28)}
+.event h3{color:var(--gold2)}.smallbtn{background:rgba(255,255,255,.14);color:#fff8e7;backdrop-filter:blur(10px)}
+input,select,textarea{background:rgba(255,255,255,.92)}
+.check{background:rgba(255,255,255,.12);color:#fff8e7;border-color:rgba(243,210,122,.5)}.check:has(input:checked){background:rgba(212,175,55,.35)}
+.sentrow{border-color:rgba(243,210,122,.35)}
+.scene{border:1px solid rgba(255,255,255,.3)}
+/* ADMIN NAV */
+#adminSection{max-width:1180px}
+.admin-shell{display:grid;grid-template-columns:230px 1fr;gap:20px;text-align:left}
+.admin-side{border-radius:24px;padding:20px;height:fit-content;position:sticky;top:92px}
+.admin-side .avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:'Great Vibes',cursive;font-size:28px;color:#2c1d02;background:radial-gradient(circle at 32% 28%,#ffe9a8,var(--gold));margin-bottom:10px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.tabbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:#fff8e7;padding:13px 15px;border-radius:15px;cursor:pointer;font:inherit;font-weight:600;margin:5px 0;transition:.3s}
+.tabbtn:hover{background:rgba(255,255,255,.13);transform:translateX(4px)}
+.tabbtn.active{background:linear-gradient(135deg,rgba(243,210,122,.92),rgba(212,175,55,.75));color:#2c1d02;box-shadow:0 14px 34px rgba(212,175,55,.35)}
+.tabpage{display:none;animation:tabin .5s ease}.tabpage.on{display:block}
+@keyframes tabin{from{opacity:0;transform:translateY(16px)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:18px 0}
+.stat{border-radius:22px;padding:22px;text-align:center}.stat b{font-size:40px;display:block;color:var(--gold2)}.stat span{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+@media(max-width:760px){.admin-shell{grid-template-columns:1fr}.admin-side{position:static;display:block}.admin-side nav{display:grid;grid-template-columns:1fr 1fr}}
+h1,h2{text-shadow:0 10px 36px rgba(0,0,0,.45)}
 </style></head><body>
-<canvas id="petals"></canvas>
-<div class="topbar"><div class="logo">A &amp; M</div><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div><button class="pillbtn" id="musicBtn" onclick="toggleMusic()">♪ Music</button></div></div>
+<canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
+<div class="topbar"><div class="logo">A &amp; M</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div><button class="pillbtn" id="musicBtn" onclick="toggleMusic()">♪ Music</button></div></div>
 
 <div id="doorScreen" onclick="openInvitation()"><div class="door left"></div><div class="door right"></div>
 <div class="open-card"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -107,19 +140,32 @@ footer{text-align:center;padding:36px;font-family:'Cormorant Garamond',serif;fon
 <button class="btn" onclick="login()">Sign In</button><p id="loginMsg"></p></div>
 
 <div class="panel hidden" id="adminPanel">
-<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><h3>✨ Create Guest Link</h3><button class="smallbtn" onclick="logout()">Log Out</button></div>
+<div class="admin-shell"><aside class="admin-side glass"><div class="avatar">A♥M</div><b>Admin Panel</b><br><small>Welcome, Aman321</small><nav>
+<button class="tabbtn active" onclick="showTab('dash',this)">📊 Dashboard</button>
+<button class="tabbtn" onclick="showTab('links',this)">💌 Guest Links</button>
+<button class="tabbtn" onclick="showTab('edit',this)">✏️ Edit Details</button>
+<button class="tabbtn" onclick="showTab('security',this)">🔐 Security</button>
+<button class="tabbtn" onclick="logout()">🚪 Log Out</button></nav></aside><div class="admin-main">
+<div class="tabpage on" id="tab-dash"><h3>📊 Dashboard</h3><div class="stats">
+<div class="stat glass"><b id="statSent">0</b><span>Invites Sent</span></div>
+<div class="stat glass"><b id="statDays">0</b><span>Days To Go</span></div>
+<div class="stat glass"><b id="statDuas">0</b><span>Duas Received</span></div>
+<div class="stat glass"><b>3</b><span>Events</span></div></div>
+<p>Guest links banao, theme select karo, WhatsApp par bhejo — sab kuch yahin se.</p>
+<button class="btn" onclick="document.querySelectorAll('.tabbtn')[1].click()">+ New Guest Link</button></div>
+<div class="tabpage" id="tab-links"><h3>✨ Create Guest Link</h3>
 <label>Guest name</label><input id="guestName" placeholder="e.g. Khala Rubina & Family">
 <label>Invite for</label><div class="checks" id="eventChecks"></div>
 <button class="btn" onclick="makeLink()">Create Personal Link</button>
 <input id="madeLink" readonly placeholder="Personal link will appear here">
 <button class="smallbtn" onclick="copyLink()">Copy Link</button><button class="smallbtn" onclick="whatsLink()">Send on WhatsApp</button><button class="smallbtn" onclick="previewLink()">Preview</button>
 <h3>Sent Invitations</h3><div id="sentList"></div>
-<hr><h3>✏️ Edit Wedding Details</h3>
+</div><div class="tabpage" id="tab-edit"><h3>✏️ Edit Wedding Details</h3>
 <label>Groom full name</label><input id="cfgGroom"><label>Bride full name</label><input id="cfgBride"><label>Invited by</label><input id="cfgInviter">
 <div id="cfgEvents"></div>
 <button class="btn" onclick="saveConfig()">Save Details</button><button class="smallbtn" onclick="resetConfig()">Reset Sample</button>
-<hr><h3>Change Password</h3><label>New password (min 8, letter + number)</label><input id="newPass" type="password"><button class="smallbtn" onclick="changePass()">Change Password</button>
-</div></section>
+</div><div class="tabpage" id="tab-security"><h3>🔐 Change Password</h3><label>New password (min 8, letter + number)</label><input id="newPass" type="password"><button class="smallbtn" onclick="changePass()">Change Password</button>
+</div></div></div></div></section>
 
 <footer>Made with love ♥ by <b>Mirza Muhammad Azhar</b></footer><div class="toast" id="toastEl"></div>
 <script>
@@ -199,5 +245,8 @@ function whatsLink(){if(madeLink.value)open("https://wa.me/?text="+encodeURIComp
 function previewLink(){if(madeLink.value)open(madeLink.value,"_blank")}
 function saveConfig(){cfg.groom=cfgGroom.value;cfg.bride=cfgBride.value;cfg.inviter=cfgInviter.value;cfg.events.forEach((e,i)=>{e.date=document.getElementById("cfgDate"+i).value;e.time=document.getElementById("cfgTime"+i).value;e.venue=document.getElementById("cfgVenue"+i).value});localStorage.setItem("weddingSampleCfg",JSON.stringify(cfg));render();toast("Details saved ✓")}
 function resetConfig(){localStorage.removeItem("weddingSampleCfg");cfg=structuredClone(DEFAULT);render();toast("Sample reset ✓")}
-render();
+
+function showTab(id,btn){document.querySelectorAll('.tabpage').forEach(p=>p.classList.remove('on'));document.getElementById('tab-'+id).classList.add('on');document.querySelectorAll('.tabbtn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');updateStats()}
+function updateStats(){const s=JSON.parse(localStorage.getItem('sentInvites')||'[]');const a=document.getElementById('statSent');if(a)a.textContent=s.length;const d=document.getElementById('statDays');if(d)d.textContent=document.getElementById('cd').textContent;const u=document.getElementById('statDuas');if(u)u.textContent=localStorage.getItem('duas')||0}
+render();updateStats();
 </script></body></html>
